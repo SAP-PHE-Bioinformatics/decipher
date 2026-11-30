@@ -62,8 +62,8 @@ source /phe/tools/miniconda3/etc/profile.d/conda.sh
 conda activate phevir2
 
 ### Running deciPHEr_QC and deciPHErNEG on slurm
-deciPHEr_QC=$(sbatch --dependency=afterok:${JOBID_BCL} --exclude=frgeneseq-control --nodelist=frgeneseq03 --nodes=1 -o slurm-%x-%j.out --job-name deciPHEr_QC --mem 100G --ntasks 16 --time 960:00:00 -D /scratch/decipher/$folder --wrap "snakemake -j 16 --printshellcmds --use-conda --configfile /scratch/decipher/$folder/config.yaml --snakefile /phe/tools/decipher/Snakefile_deciPHEr_QC " )
-deciPHErNEG=$(sbatch --dependency=afterok:${JOBID_BCL} --exclude=frgeneseq-control --nodelist=frgeneseq03 --nodes=1 -o slurm-%x-%j.out --job-name deciPHErNEG --mem 50G --ntasks 16 --time 960:00:00 -D /scratch/decipher/$folder --wrap "snakemake -j 16 --printshellcmds --use-conda --configfile /scratch/decipher/$folder/config.yaml --snakefile /phe/tools/decipher/Snakefile_deciPHErNEG ")
+deciPHEr_QC=$(sbatch --dependency=afterok:${JOBID_BCL} --exclude=frgeneseq-control --nodelist=frgeneseq03 --nodes=1 -o slurm-%x-%j.out --job-name deciPHEr_QC --mem 100G --ntasks 16 --time 960:00:00 -D /scratch/decipher/$folder --wrap "snakemake -j 16 --printshellcmds --use-conda --configfile /scratch/decipher/$folder/config.yaml --snakefile /phe/tools/decipher/Snakefile_deciPHEr_QC --nolock " )
+deciPHErNEG=$(sbatch --dependency=afterok:${JOBID_BCL} --exclude=frgeneseq-control --nodelist=frgeneseq03 --nodes=1 -o slurm-%x-%j.out --job-name deciPHErNEG --mem 50G --ntasks 16 --time 960:00:00 -D /scratch/decipher/$folder --wrap "snakemake -j 16 --printshellcmds --use-conda --configfile /scratch/decipher/$folder/config.yaml --snakefile /phe/tools/decipher/Snakefile_deciPHErNEG --nolock ")
 
 ## Identify job_id of deciPHEr_QC on slurm
 array=(${deciPHEr_QC// / })

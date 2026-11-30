@@ -329,7 +329,7 @@ rule QC_checkpoint:
                      hbv_accessions.append(row['accession'])
                if 'Hepacivirus C' in [row['#1 Match'], row['#2 Match']] and row['HCV_presence']:
                      hcv_accessions.append(row['accession'])
-               if ('Human immunodeficiency virus 1' in [row['#1 Match'], row['#2 Match']]) and row['HIV_presence']:
+               if ('Human immunodeficiency virus 1' in [row['#1 Match'], row['#2 Match'], row['#3 Match']]) and row['HIV_presence']:
                      hiv_accessions.append(row['accession'])
 
           ## Now check if the accessions passing the pipeline QC check for each virus match the list of requested viruses from the original config file 

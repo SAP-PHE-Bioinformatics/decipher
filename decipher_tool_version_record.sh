@@ -13,7 +13,7 @@ echo RUN ID,$folder
 
 echo ' '
 
-echo 'Pipeline: decipher v3.0.1'
+echo 'Pipeline: decipher v3.1.0'
 
 echo ' '
 
